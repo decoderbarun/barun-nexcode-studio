@@ -1,0 +1,97 @@
+{
+  "name": "barun-nexcode-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-powered desktop IDE built with Electron, React, TypeScript, Vite, Tailwind CSS, and Monaco Editor",
+  "author": "Barun Mishra",
+  "license": "MIT",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "postinstall": "electron-builder install-app-deps",
+    "dev:renderer": "vite --port 5173 --strictPort",
+    "dev:electron": "node scripts/build-electron.mjs --watch",
+    "dev:app": "wait-on http://localhost:5173 dist-electron/main.cjs dist-electron/preload.cjs && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 node scripts/launch-electron.mjs",
+    "dev": "concurrently -k -n renderer,esbuild,electron -c cyan,yellow,green \"npm:dev:renderer\" \"npm:dev:electron\" \"npm:dev:app\"",
+    "build:electron": "node scripts/build-electron.mjs",
+    "build:renderer": "cross-env RAYON_NUM_THREADS=1 vite build",
+    "build": "npm run typecheck && npm run build:electron && npm run build:renderer",
+    "start": "npm run build && node scripts/launch-electron.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "dist": "npm run build && electron-builder --publish never",
+    "dist:win": "npm run build && electron-builder --win --publish never",
+    "dist:linux": "npm run build && electron-builder --linux --publish never",
+    "dist:mac": "npm run build && electron-builder --mac --publish never"
+  },
+  "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "electron-store": "^8.2.0",
+    "lucide-react": "^0.511.0",
+    "monaco-editor": "^0.52.2",
+    "node-pty": "^1.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^18.3.20",
+    "@types/react-dom": "^18.3.6",
+    "@vitejs/plugin-react": "^4.4.1",
+    "autoprefixer": "^10.4.21",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^35.2.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.25.2",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.2",
+    "wait-on": "^8.0.3"
+  },
+  "build": {
+    "appId": "com.barunmishra.nexcodestudio",
+    "productName": "Barun NexCode Studio",
+    "copyright": "Copyright © 2026 Barun Mishra",
+    "npmRebuild": false,
+    "directories": {
+      "output": "release/${version}"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/node-pty/**/*"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Development",
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    },
+    "mac": {
+      "icon": "build/icon.icns",
+      "category": "public.app-category.developer-tools",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --scrollbar-thumb: #3b434d;
+  --scrollbar-track: #161b22;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #0d1117;
+  color: #e6edf3;
+}
+
+.ide-scroller {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.titlebar-drag {
+  -webkit-app-region: drag;
+}
+
+.titlebar-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(1, 4, 9, 0.72);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@supports not (scrollbar-color: auto) {
+  .ide-scroller {
+    scrollbar-width: auto;
+  }
+
+  .ide-scroller::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .ide-scroller::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 4px;
+  }
+
+  .ide-scroller::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
