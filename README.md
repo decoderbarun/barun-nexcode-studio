@@ -41,6 +41,7 @@ Pre-built installers for **Windows**, **macOS**, and **Linux** are published aut
 | Toggle Bottom Terminal / Panel | `Ctrl+J` or `` Ctrl+` `` |
 | Toggle Primary Sidebar | `Ctrl+B` |
 | New File / Open File | `Ctrl+N` / `Ctrl+O` |
+| Open Folder | `Ctrl+Shift+O` |
 | Save / Save As | `Ctrl+S` / `Ctrl+Shift+S` |
 | Close Active Editor | `Ctrl+W` |
 | Find / Replace | `Ctrl+F` / `Ctrl+H` |

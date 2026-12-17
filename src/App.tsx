@@ -722,7 +722,10 @@ export function App() {
       } else if (mod && key === 'n') {
         event.preventDefault();
         handleNewUntitledFile();
-      } else if (mod && key === 'o') {
+      } else if (mod && event.shiftKey && key === 'o') {
+        event.preventDefault();
+        void handleOpenFolder();
+      } else if (mod && !event.shiftKey && key === 'o') {
         event.preventDefault();
         void handleOpenFileDialog();
       } else if (mod && key === 's') {
@@ -754,6 +757,7 @@ export function App() {
     handleCloseTab,
     handleNewUntitledFile,
     handleOpenFileDialog,
+    handleOpenFolder,
     handleRunActiveFile,
     handleSaveActive,
     handleSaveAs,
@@ -781,6 +785,7 @@ export function App() {
           {
             id: 'open-folder',
             label: 'Open Folder...',
+            shortcut: 'Ctrl+Shift+O',
             onSelect: () => void handleOpenFolder(),
           },
           {
@@ -1058,7 +1063,7 @@ export function App() {
     () => [
       { id: 'cmd-new-file', category: 'File', label: 'New File', shortcut: 'Ctrl+N', run: handleNewUntitledFile },
       { id: 'cmd-open-file', category: 'File', label: 'Open File', shortcut: 'Ctrl+O', run: () => void handleOpenFileDialog() },
-      { id: 'cmd-open-folder', category: 'File', label: 'Open Folder', run: () => void handleOpenFolder() },
+      { id: 'cmd-open-folder', category: 'File', label: 'Open Folder', shortcut: 'Ctrl+Shift+O', run: () => void handleOpenFolder() },
       { id: 'cmd-save', category: 'File', label: 'Save', shortcut: 'Ctrl+S', run: () => void handleSaveActive() },
       { id: 'cmd-save-as', category: 'File', label: 'Save As', shortcut: 'Ctrl+Shift+S', run: () => void handleSaveAs() },
       { id: 'cmd-explorer', category: 'View', label: 'Show Explorer', run: () => { setActiveView('explorer'); setIsSidebarOpen(true); } },

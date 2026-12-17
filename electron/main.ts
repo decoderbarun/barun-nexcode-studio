@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { app, BrowserWindow, Menu, session, shell } from 'electron';
+import { app, BrowserWindow, Menu, nativeImage, session, shell } from 'electron';
 import { registerIpcHandlers } from './ipc/register-handlers';
 import { killAllTerminals } from './services/pty-service';
 
@@ -79,8 +79,27 @@ function attachNavigationGuards(win: BrowserWindow, devServerUrl: string | null)
   });
 }
 
+function resolveWindowIcon(): string | Electron.NativeImage | undefined {
+  const platformFile = process.platform === 'win32' ? 'icon.ico' : 'icon.png';
+  const buildCandidate = path.join(__dirname, '../build', platformFile);
+  if (fs.existsSync(buildCandidate)) {
+    return buildCandidate;
+  }
+
+  const distPngCandidate = path.join(__dirname, '../dist/icon.png');
+  if (fs.existsSync(distPngCandidate)) {
+    const image = nativeImage.createFromPath(distPngCandidate);
+    if (!image.isEmpty()) {
+      return image;
+    }
+  }
+
+  return undefined;
+}
+
 async function createMainWindow(): Promise<void> {
   const devServerUrl = getDevServerUrl();
+  const windowIcon = resolveWindowIcon();
 
   mainWindow = new BrowserWindow({
     width: 1400,
@@ -88,6 +107,7 @@ async function createMainWindow(): Promise<void> {
     minWidth: 960,
     minHeight: 600,
     title: 'Barun NexCode Studio',
+    icon: windowIcon,
     backgroundColor: '#0d1117',
     frame: false,
     show: false,

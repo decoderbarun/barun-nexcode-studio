@@ -3,7 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "description": "AI-powered desktop IDE built with Electron, React, TypeScript, Vite, Tailwind CSS, and Monaco Editor",
-  "author": "Barun Mishra",
+  "author": {
+    "name": "Barun Mishra",
+    "email": "barun.mishraofficial1505@gmail.com"
+  },
   "license": "MIT",
   "main": "dist-electron/main.cjs",
   "scripts": {
@@ -80,13 +83,14 @@
     "linux": {
       "icon": "build/icon.png",
       "category": "Development",
+      "maintainer": "Barun Mishra <barun.mishraofficial1505@gmail.com>",
       "target": [
         "AppImage",
         "deb"
       ]
     },
     "mac": {
-      "icon": "build/icon.icns",
+      "icon": "build/icon.png",
       "category": "public.app-category.developer-tools",
       "target": [
         "dmg",
